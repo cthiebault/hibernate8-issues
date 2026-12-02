@@ -19,7 +19,7 @@ They use Hibernate's own `hibernate-testing` harness and H2.
 | `GraphFlushDeleteCycleTest` | [HHH-21332](https://hibernate.atlassian.net/browse/HHH-21332) | foreign key violation on `delete from job` | the parser job is deleted in an earlier flush |
 | `GraphFlushDeletePlanningTest` | [HHH-21334](https://hibernate.atlassian.net/browse/HHH-21334) | removing 300 maps with their jobs takes about 17 s (7.4.9: about 0.1 s) | no job subtype maps `job.map_id` back to the map table |
 | `ReferenceProxyTest` | [HHH-21333](https://hibernate.atlassian.net/browse/HHH-21333) | a final `hashCode()` calling `getId()` initializes the proxy of an abstract entity | `getId()` is called directly, or the reference is to a concrete class |
-| `GraphFlushSingleTableOptionalTest` | not filed yet | check constraint violation: the parser job is inserted before its file with a null `file_id`, against the check Hibernate generated for the single-table subtype | `@JoinColumn(nullable = false)` is added, which makes Hibernate generate `file_id not null` instead |
+| `GraphFlushSingleTableOptionalTest` | [HHH-21336](https://hibernate.atlassian.net/browse/HHH-21336) | check constraint violation: the parser job is inserted before its file with a null `file_id`, against the check Hibernate generated for the single-table subtype | `@JoinColumn(nullable = false)` is added, which makes Hibernate generate `file_id not null` instead |
 
 Each test class documents its mapping and what changes the outcome.
 Most graph-flush tests write their schema by hand, as Liquibase does in the application, because the generated schema
