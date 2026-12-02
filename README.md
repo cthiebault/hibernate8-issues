@@ -16,9 +16,9 @@ They use Hibernate's own `hibernate-testing` harness and H2.
 | `GraphFlushCycleTest` | [HHH-21327](https://hibernate.atlassian.net/browse/HHH-21327) | `IllegalStateException: Unbreakable cycle detected for SCC: {flight#INSERT, job#INSERT}` | the inverse `@OneToOne(mappedBy = …)` drops `optional = false`, or `hibernate.flush.queue.type=legacy` |
 | `GraphFlushRequiredKeyTest` | [HHH-21327](https://hibernate.atlassian.net/browse/HHH-21327) | check constraint violation: the job is inserted before its file with a null `file_id` | the inverse `@OneToOne(mappedBy = "file")` is removed, or the classes are named differently |
 | `EmbeddableSnapshotTest` | [HHH-21328](https://hibernate.atlassian.net/browse/HHH-21328) | `PropertyAccessException … Subscription.canInviteUsers (getter)` from `getDatabaseSnapshot` | the embeddable has no `@OneToMany`, or its fields use wrapper types |
-| `GraphFlushDeleteCycleTest` | to be filed | foreign key violation on `delete from job` | the parser job is deleted in an earlier flush |
-| `GraphFlushDeletePlanningTest` | to be filed | removing 300 maps with their jobs takes about 17 s (7.4.9: about 0.1 s) | no job subtype maps `job.map_id` back to the map table |
-| `ReferenceProxyTest` | to be filed | a final `hashCode()` calling `getId()` initializes the proxy of an abstract entity | `getId()` is called directly, or the reference is to a concrete class |
+| `GraphFlushDeleteCycleTest` | [HHH-21332](https://hibernate.atlassian.net/browse/HHH-21332) | foreign key violation on `delete from job` | the parser job is deleted in an earlier flush |
+| `GraphFlushDeletePlanningTest` | [HHH-21334](https://hibernate.atlassian.net/browse/HHH-21334) | removing 300 maps with their jobs takes about 17 s (7.4.9: about 0.1 s) | no job subtype maps `job.map_id` back to the map table |
+| `ReferenceProxyTest` | [HHH-21333](https://hibernate.atlassian.net/browse/HHH-21333) | a final `hashCode()` calling `getId()` initializes the proxy of an abstract entity | `getId()` is called directly, or the reference is to a concrete class |
 
 Each test class documents its mapping and what changes the outcome.
 The graph-flush tests write their schema by hand, as Liquibase does in the application, because the generated schema
